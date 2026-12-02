@@ -19,31 +19,27 @@ class fixedqueue
     _elements[_head] = *val;
     _head = (_head + 1) & _wrapMask;
   }
-  inline bool try_push(const T &val)
+  // push() overwrites the oldest element when the queue is full, after which it reads as
+  // empty; this leaves a full queue alone and says so
+  inline bool tryPush(const T &val)
   {
-    return try_push(&val);
-  }
-  inline bool try_push(const T *val)
-  {
-    const auto head = _head.load(std::memory_order_relaxed);
-    const auto next = (head + 1) & _wrapMask;
-    if (next == _tail.load(std::memory_order_acquire))
+    const uint32_t next = (_head + 1) & _wrapMask;
+    if (next == _tail)
     {
       return false;
     }
-    _elements[head] = *val;
-    _head.store(next, std::memory_order_release);
+    _elements[_head] = val;
+    _head = next;
     return true;
   }
   inline bool pop(T &out)
   {
-    const auto tail = _tail.load(std::memory_order_relaxed);
-    if (_head.load(std::memory_order_acquire) == tail)
+    if (_head == _tail)
     {
       return false;
     }
-    out = _elements[tail];
-    _tail.store((tail + 1) & _wrapMask, std::memory_order_release);
+    out = _elements[_tail];
+    _tail = (_tail + 1) & _wrapMask;
     return true;
   }
 
