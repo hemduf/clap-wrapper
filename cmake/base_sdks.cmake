@@ -439,8 +439,9 @@ function(guarantee_rtaudio)
         guarantee_cpm()
         CPMAddPackage(
                 NAME "rtaudio"
-                GITHUB_REPOSITORY "thestk/rtaudio"
-                GIT_TAG "6.0.1"
+                # The fork's master: upstream master plus the fork's fixes (no VLAs).
+                GITHUB_REPOSITORY "hemduf/rtaudio"
+                GIT_TAG "c50d1249993d17bfde9e3b32ec1835473ce88f49"
                 EXCLUDE_FROM_ALL TRUE
                 SOURCE_DIR cpm/rtaudio
                 DOWNLOAD_ONLY TRUE
@@ -486,8 +487,9 @@ function(guarantee_rtmidi)
         guarantee_cpm()
         CPMAddPackage(
                 NAME "rtmidi"
-                GITHUB_REPOSITORY "thestk/rtmidi"
-                GIT_TAG "6.0.0"
+                # The fork's master: upstream master (6.1.0) plus the fork's fixes.
+                GITHUB_REPOSITORY "hemduf/rtmidi"
+                GIT_TAG "6da991a19e479a1c79cdc6eee0173c769da76be6"
                 EXCLUDE_FROM_ALL TRUE
                 SOURCE_DIR cpm/rtmidi
                 DOWNLOAD_ONLY TRUE
