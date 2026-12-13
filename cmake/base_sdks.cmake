@@ -439,9 +439,9 @@ function(guarantee_rtaudio)
         guarantee_cpm()
         CPMAddPackage(
                 NAME "rtaudio"
-                # The fork's master: upstream master plus the fork's fixes.
+                # The fork's master: upstream master plus the fork's fixes (no VLAs).
                 GITHUB_REPOSITORY "hemduf/rtaudio"
-                GIT_TAG "6877d8fafc5340f42fe4fd6ac9abfef7a619f283"
+                GIT_TAG "c50d1249993d17bfde9e3b32ec1835473ce88f49"
                 EXCLUDE_FROM_ALL TRUE
                 SOURCE_DIR cpm/rtaudio
                 DOWNLOAD_ONLY TRUE
