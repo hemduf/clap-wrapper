@@ -205,8 +205,8 @@ licenses:
 | [VST3 SDK](https://github.com/steinbergmedia/vst3sdk) (Steinberg) | VST3 wrapper | MIT (use of the VST trademark/logo per Steinberg's guidelines) |
 | [AudioUnitSDK](https://github.com/apple/AudioUnitSDK) (Apple) | AUv2 wrapper | Apache 2.0 |
 | AAX SDK (Avid) | AAX wrapper | GPL3 **or** commercial Avid AAX SDK License Agreement |
-| [RtAudio](https://github.com/thestk/rtaudio) | standalone audio I/O on Linux, on macOS and Windows only with `CLAP_WRAPPER_STANDALONE_RTAUDIO=ON` or (Windows) `RTAUDIO_API_ASIO=ON` | MIT-like (RtAudio license) |
-| [RtMidi](https://github.com/thestk/rtmidi) | standalone MIDI I/O on Linux, on macOS and Windows only with `CLAP_WRAPPER_STANDALONE_RTAUDIO=ON` | MIT-like (RtMidi license) |
+| [RtAudio](https://github.com/hemduf/rtaudio), a fork of [thestk/rtaudio](https://github.com/thestk/rtaudio) | standalone audio I/O on Linux, on macOS and Windows only with `CLAP_WRAPPER_STANDALONE_RTAUDIO=ON` or (Windows) `RTAUDIO_API_ASIO=ON` | MIT-like (RtAudio license) |
+| [RtMidi](https://github.com/hemduf/rtmidi), a fork of [thestk/rtmidi](https://github.com/thestk/rtmidi) | standalone MIDI I/O on Linux, on macOS and Windows only with `CLAP_WRAPPER_STANDALONE_RTAUDIO=ON` | MIT-like (RtMidi license) |
 | [ASIO SDK](https://www.steinberg.net/developers/) (Steinberg), as bundled by RtAudio | standalone ASIO on Windows, only when built with `RTAUDIO_API_ASIO=ON` | GPL3 **or** Steinberg's proprietary ASIO SDK License Agreement |
 | [WIL](https://github.com/microsoft/wil) (Microsoft) | standalone, Windows only | MIT |
 | [gulrak/filesystem](https://github.com/gulrak/filesystem) | std::filesystem fallback on older toolchains | MIT |
@@ -216,7 +216,12 @@ licenses:
 On macOS and Windows the standalone uses the platform's own audio and MIDI APIs
 (CoreAudio and CoreMIDI, WASAPI and WinMM) and fetches neither RtAudio nor RtMidi.
 `-DCLAP_WRAPPER_STANDALONE_RTAUDIO=ON` builds it on RtAudio and RtMidi instead, as
-Linux always does. On Windows, `-DRTAUDIO_API_ASIO=ON` adds ASIO, taken from
+Linux always does. With `CLAP_WRAPPER_DOWNLOAD_DEPENDENCIES`, both come from
+this project's forks, [hemduf/rtaudio](https://github.com/hemduf/rtaudio) and
+[hemduf/rtmidi](https://github.com/hemduf/rtmidi): upstream's master plus the
+forks' fixes, each pinned to a commit in `cmake/base_sdks.cmake`. Set
+`RTAUDIO_SDK_ROOT` or `RTMIDI_SDK_ROOT` to build on another copy, such as
+upstream's. On Windows, `-DRTAUDIO_API_ASIO=ON` adds ASIO, taken from
 RtAudio, next to WASAPI; the audio/MIDI settings window then offers the selected
 driver's control panel. Like AAX below, ASIO is
 dual-licensed: a standalone built with it is either released under the GPL3 or
